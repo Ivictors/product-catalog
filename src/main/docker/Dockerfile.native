@@ -1,0 +1,29 @@
+####
+# This Dockerfile builds a Quarkus native image using a multi-stage build.
+#
+# Build the image with:
+# docker build -f src/main/docker/Dockerfile.native -t product-catalog .
+#
+# Then run the container using:
+# docker run -i --rm -p 8080:8080 product-catalog
+###
+
+# Stage 1: Build native executable
+FROM quay.io/quarkus/ubi9-quarkus-graalvmce-builder-image:jdk-21 AS build
+USER quarkus
+WORKDIR /code
+COPY --chown=quarkus:quarkus mvnw /code/
+COPY --chown=quarkus:quarkus .mvn /code/.mvn
+COPY --chown=quarkus:quarkus pom.xml /code/
+RUN ./mvnw -B org.apache.maven.plugins:maven-dependency-plugin:3.8.1:go-offline
+COPY --chown=quarkus:quarkus src /code/src
+RUN ./mvnw package -Dnative -DskipTests
+
+# Stage 2: Minimal runtime image
+FROM registry.access.redhat.com/ubi9/ubi-minimal:9.7
+WORKDIR /work/
+COPY --from=build /code/target/*-runner /work/application
+RUN chmod 0755 /work/application
+EXPOSE 8080
+USER 1001
+ENTRYPOINT ["./application", "-Dquarkus.http.host=0.0.0.0"]

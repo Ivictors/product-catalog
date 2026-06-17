@@ -1,0 +1,30 @@
+# ──── Build ────
+target/
+*.jar
+
+# ──── Git ────
+.git/
+.gitignore
+
+# ──── IDE ────
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# ──── SO ────
+.DS_Store
+Thumbs.db
+
+# ──── Segredos ────
+.env
+
+# ──── Docs ────
+*.md
+README.md
+
+# ──── Docker (manter só o Dockerfile.native) ────
+docker-compose*.yml
+Dockerfile.jvm
+Dockerfile.legacy-jar
+Dockerfile.native-micro
