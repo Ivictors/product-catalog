@@ -82,7 +82,7 @@ Ou crie manualmente o arquivo `.env`:
 DB_KIND=postgresql
 DB_URL=jdbc:postgresql://db:5432/productdb
 DB_USER=admin
-DB_PASSWORD=secret123
+DB_PASSWORD=defina-localmente
 DB_GENERATION=drop-and-create
 HTTP_PORT=8080
 LOG_LEVEL=INFO
@@ -138,7 +138,7 @@ O objetivo principal deste projeto é explorar a compilação nativa com GraalVM
 | `DB_KIND`        | Tipo do banco de dados       | postgresql      |
 | `DB_URL`         | URL de conexão JDBC          | jdbc:postgresql://db:5432/productdb |
 | `DB_USER`        | Usuário do banco             | admin           |
-| `DB_PASSWORD`    | Senha do banco               | secret123       |
+| `DB_PASSWORD`    | Senha do banco               | defina-localmente |
 | `DB_GENERATION`  | Estratégia de schema         | drop-and-create |
 | `HTTP_PORT`      | Porta da aplicação           | 8080            |
 | `LOG_LEVEL`      | Nível de log                 | INFO            |
